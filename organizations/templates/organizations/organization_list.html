@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Громадські організації</title>
+</head>
+<body>
+    <h1>Список громадських організацій</h1>
+    <a href="{% url 'all_campaigns' %}" style="font-size: 18px; font-weight: bold; color: blue;">🔍 Переглянути всі збори (Пошук та Фільтри)</a>
+    <hr>
+    
+    {% for org in organizations %}
+        <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+            <h2>{{ org.name }}</h2>
+            <h2>{{ org.name }}</h2>
+            <a href="{% url 'org_dashboard' org.pk %}" style="color: green; font-weight: bold;">📊 Відкрити дашборд та звіт</a>
+            <p><strong>Опис:</strong> {{ org.description }}</p>
+            <p><strong>Кількість волонтерів:</strong> {{ org.volunteers_count }}</p>
+            
+            <h3>Ресурси:</h3>
+            <ul>
+                {% for resource in org.resources.all %}
+                    <li><b>{{ resource.name }}</b>: {{ resource.description }}</li>
+                {% empty %}
+                    <li>Немає доданих ресурсів.</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Проекти:</h3>
+            <ul>
+                {% for project in org.projects.all %}
+                    <li><b>{{ project.title }}</b>: {{ project.description }}</li>
+                {% empty %}
+                    <li>Немає активних проектів.</li>
+                {% endfor %}
+            </ul>
+            <h3>Збори пожертв:</h3>
+            <a href="{% url 'campaign_create' %}" style="display: inline-block; margin-bottom: 10px; padding: 5px; background: #eee; text-decoration: none;">+ Додати новий збір</a>
+            <ul>
+                {% for campaign in org.campaigns.all %}
+                    <li style="margin-bottom: 10px;">
+                        <b>{{ campaign.title }}</b> (Ціль: {{ campaign.goal_amount }} грн | Зібрано: {{ campaign.current_amount }} грн)
+                        <p>{{ campaign.description }}</p>
+                        
+                        <a href="{% url 'campaign_update' campaign.pk %}">✏️ Редагувати</a> | 
+                        <a href="{% url 'campaign_delete' campaign.pk %}" style="color: red;">🗑️ Видалити</a>
+                    </li>
+                {% empty %}
+                    <li>Немає активних зборів.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <p>Ще не додано жодної організації.</p>
+    {% endfor %}
+</body>
+</html>

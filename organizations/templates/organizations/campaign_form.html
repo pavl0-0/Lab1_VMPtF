@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма збору пожертв</title>
+</head>
+<body>
+    <h1>{% if form.instance.pk %}Редагувати збір{% else %}Створити новий збір{% endif %}</h1>
+    
+    <form method="post">
+        {% csrf_token %} 
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Зберегти</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'organization_list' %}">Скасувати та повернутися до списку</a>
+</body>
+</html>

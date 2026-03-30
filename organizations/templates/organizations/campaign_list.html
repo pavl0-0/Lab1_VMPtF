@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Всі збори пожертв</title>
+</head>
+<body>
+    <a href="{% url 'organization_list' %}">⬅ Повернутися до організацій</a>
+    <h1>Всі збори пожертв</h1>
+
+    <form method="GET" style="background: #f4f4f4; padding: 15px; margin-bottom: 20px;">
+        
+        <label>Пошук:</label>
+        <input type="text" name="q" value="{{ search_query }}" placeholder="Назва збору...">
+
+        <label>Організація:</label>
+        <select name="org_filter">
+            <option value="">Всі організації</option>
+            {% for org in organizations %}
+                <option value="{{ org.id }}" {% if org_filter == org.id|stringformat:"s" %}selected{% endif %}>
+                    {{ org.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Сортувати за:</label>
+        <select name="sort_by">
+            <option value="">Без сортування</option>
+            <option value="title" {% if sort_by == 'title' %}selected{% endif %}>Назвою (А-Я)</option>
+            <option value="goal_asc" {% if sort_by == 'goal_asc' %}selected{% endif %}>Ціллю (зростання)</option>
+            <option value="goal_desc" {% if sort_by == 'goal_desc' %}selected{% endif %}>Ціллю (спадання)</option>
+        </select>
+
+        <button type="submit">Застосувати</button>
+        <a href="{% url 'all_campaigns' %}">Скинути</a>
+    </form>
+
+    <ul>
+        {% for campaign in campaigns %}
+            <li style="margin-bottom: 15px;">
+                <strong>{{ campaign.title }}</strong> (Організація: {{ campaign.organization.name }})<br>
+                Ціль: {{ campaign.goal_amount }} грн | Зібрано: {{ campaign.current_amount }} грн<br>
+                {{ campaign.description }}
+            </li>
+        {% empty %}
+            <p>За вашим запитом зборів не знайдено.</p>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

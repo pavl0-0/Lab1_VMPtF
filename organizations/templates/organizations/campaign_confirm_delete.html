@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Підтвердження видалення</title>
+</head>
+<body>
+    <h1>Видалення збору</h1>
+    
+    <p>Ви впевнені, що хочете видалити збір <strong>"{{ campaign.title }}"</strong>?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="color: red;">Так, видалити</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'organization_list' %}">Скасувати</a>
+</body>
+</html>

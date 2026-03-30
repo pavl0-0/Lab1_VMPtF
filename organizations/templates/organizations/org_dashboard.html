@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіт: {{ org.name }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px;">
+    
+    <a href="{% url 'organization_list' %}">⬅ Повернутися до списку</a>
+    <h1>Дашборд організації: {{ org.name }}</h1>
+
+    <a href="?export=csv" style="display: inline-block; padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px;">
+        📥 Завантажити CSV звіт
+    </a>
+
+    <div style="width: 800px; max-width: 100%;">
+        <h3>Статистика зборів пожертв</h3>
+        <canvas id="campaignChart"></canvas>
+    </div>
+
+    {{ campaign_names|json_script:"campaign-names-data" }}
+    {{ goal_amounts|json_script:"goal-amounts-data" }}
+    {{ current_amounts|json_script:"current-amounts-data" }}
+
+    <script>
+        // Читаємо дані з прихованих тегів
+        const campaignNames = JSON.parse(document.getElementById('campaign-names-data').textContent);
+        const goalAmounts = JSON.parse(document.getElementById('goal-amounts-data').textContent);
+        const currentAmounts = JSON.parse(document.getElementById('current-amounts-data').textContent);
+
+        const ctx = document.getElementById('campaignChart').getContext('2d');
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: campaignNames,
+                datasets: [
+                    {
+                        label: 'Цільова сума (грн)',
+                        data: goalAmounts,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Зібрана сума (грн)',
+                        data: currentAmounts, 
+                        backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
